@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi amor ❤️</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; background-color: #ffeef2; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; overflow: hidden; text-align: center; }
+        .card { background: white; padding: 40px; border-radius: 25px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); border: 2px solid #ff4d6d; z-index: 10; width: 85%; max-width: 400px; }
+        h1 { color: #d63384; font-size: 1.8rem; margin-bottom: 30px; }
+        .botones { display: flex; justify-content: space-around; align-items: center; height: 50px; position: relative; }
+        button { font-size: 1.2rem; padding: 10px 30px; border: none; border-radius: 15px; cursor: pointer; transition: 0.3s; font-weight: bold; }
+        #btnSi { background-color: #ff4d6d; color: white; }
+        #btnNo { background-color: #999; color: white; position: absolute; left: 60%; }
+        .hidden { display: none; }
+        .caritas { font-size: 80px; margin: 20px 0; display: block; }
+        .animado { position: absolute; pointer-events: none; animation: volar 4s linear infinite; font-size: 25px; }
+        @keyframes volar { from { transform: translateY(100vh); opacity: 1; } to { transform: translateY(-10vh); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div id="pantalla1" class="card">
+        <h1>¿Quieres ser mi San Valentín? ❤️</h1>
+        <div class="botones">
+            <button id="btnSi">SÍ</button>
+            <button id="btnNo" onmouseover="escapar()">No</button>
+        </div>
+    </div>
+
+    <div id="pantalla2" class="card hidden">
+        <h1>¡Feliz San Valentín mi amor!</h1>
+        <div class="caritas">🦝 🐷</div>
+        <p style="color: #ff4d6d; font-weight: bold; font-size: 1.5rem;">❤️ ¡Te amo! ❤️</p>
+    </div>
+
+    <script>
+        const btnSi = document.getElementById('btnSi');
+        const p1 = document.getElementById('pantalla1');
+        const p2 = document.getElementById('pantalla2');
+
+        btnSi.onclick = () => {
+            p1.classList.add('hidden');
+            p2.classList.remove('hidden');
+            lluviaDeAmor();
+        };
+
+        function escapar() {
+            const btnNo = document.getElementById('btnNo');
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+        }
+
+        function lluviaDeAmor() {
+            const iconos = ['❤️', '💖', '🦝', '🐷', '💕', '🌸'];
+            setInterval(() => {
+                const el = document.createElement('div');
+                el.innerHTML = iconos[Math.floor(Math.random() * iconos.length)];
+                el.classList.add('animado');
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 4000);
+            }, 100);
+        }
+    </script>
+</body>
+</html>
